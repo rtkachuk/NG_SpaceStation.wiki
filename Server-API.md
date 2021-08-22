@@ -22,6 +22,9 @@ If you see x and y in query - that means, obviously, position of something. Some
 Means player id. Each time player will connect to your server - he will automatically receive it's own ID. So this is just player number, nothing special.  
 **Example**: "POS:PLAYER:X:Y" (Move selected player to position x,y)
 
+### OBJECT
+Means char, which will be placed to map and redraw part of client's map  
+**Example**: "CHG:X:Y:OBJECT" (Let's be little more detailed here. CHG:53:68:# - place _wall_ (#) at 53 position by _x_ and 68 by _y_)
 ## Server API calls
 ### KICK
 **Usage**: "KICK:1", "KICK:4"  
@@ -29,7 +32,8 @@ Means player id. Each time player will connect to your server - he will automati
 **Response to all**: "IPLACE:X:Y:ID|POS:PLAYER:X:Y|"  
 **Response to player**: "HEALTH:NUMBER|"
 
-When you want to give melee damage to other player or construction, you need send this call. Server will calculate player position according to your position. For example: if you send "KICK:1" - server will try to kick player who placed 1 cell upper to you.
+When you want to give melee damage to other player or construction, you need send this call. Server will calculate player position according to your position. For example: if you send "KICK:1" - server will try to kick player who placed 1 cell upper to you.  
+If there's nothing to kick - nothing will be returned.
 
 ### PUSH  
 **Usage**: "PUSH:1", "PUSH:4"  
@@ -37,3 +41,17 @@ When you want to give melee damage to other player or construction, you need sen
 **Response to all**: "POS:PLAYER:X:Y|"  
 
 Just push player or object according to your position.
+
+### UP, DOWN, LEFT, RIGHT
+**Usage**: "UP", "DOWN", "LEFT", "RIGHT"  
+**Arguments**: _nothing_  
+**Response to all**: "POS:PLAYER:X:Y|"  
+
+Move your player in selected direction. If you cannot move in that way - nothing will be send as answer.  
+
+### OPEN, CLOSE
+**Usage**: "OPEN:1", "CLOSE:2"  
+**Arguments**: "OPEN:SIDE", "CLOSE:SIDE"  
+**Response to all**: "CHG:X:Y:OBJECT"   
+
+Open/close something according to position of the player.
