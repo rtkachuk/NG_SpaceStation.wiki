@@ -64,16 +64,16 @@ Open/close something according to position of the player.
 Simple query, which will send everyone your message. Server accepts only message argument (actual text), and sends back your name and message, which will appear in chat window.  
 
 ### PICK
-**Usage**: "PICK:1"
-**Arguments**: "PICK:SIDE"
+**Usage**: "PICK:1"  
+**Arguments**: "PICK:SIDE"  
 **Response to player**: "PITEM:ID|"  
 **Response to all**: "ICLEAR:X:Y:ID|"  
 
 This query will try to get item from selected position and put it to player's inventory. If in selected direction nothing placed - no server answer will be provided.
 
 ### DROP
-**Usage**: "DROP:1:1"
-**Arguments**: "DROP:ID:SIDE"
+**Usage**: "DROP:1:1"  
+**Arguments**: "DROP:ID:SIDE"  
 **Response to player**: "DITEM:ID|"  
 **Response to all**: "IPLACE:X:Y:ID|"  
 
