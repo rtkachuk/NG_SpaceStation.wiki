@@ -78,3 +78,11 @@ This query will try to get item from selected position and put it to player's in
 **Response to all**: "IPLACE:X:Y:ID|"  
 
 Here we are trying to drop item from our inventory to selected side. If no such item in our inventory - server will have nothing to response.
+
+### NAME
+**Usage**: "NAME:Nagibator_228"  
+**Arguments**: "NAME:TEXT"  
+**Response to player**: _nothing_  
+**Response to all**: _nothing_  
+
+This query will just set your player's name for server. Will be used during chatting.
