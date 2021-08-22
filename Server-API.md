@@ -54,4 +54,11 @@ Move your player in selected direction. If you cannot move in that way - nothing
 **Arguments**: "OPEN:SIDE", "CLOSE:SIDE"  
 **Response to all**: "CHG:X:Y:OBJECT"   
 
-Open/close something according to position of the player.
+Open/close something according to position of the player.  
+
+### SAY
+**Usage**: "SAY:Hello, guys!"  
+**Arguments**:  "SAY:MESSAGE"  
+**Response to all**: "SAY:PLAYERNAME:MESSAGE"  
+
+Simple query, which will send everyone your message. Server accepts only message argument (actual text), and sends back your name and message, which will appear in chat window.
