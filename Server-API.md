@@ -51,14 +51,30 @@ Move your player in selected direction. If you cannot move in that way - nothing
 
 ### OPEN, CLOSE
 **Usage**: "OPEN:1", "CLOSE:2"  
-**Arguments**: "OPEN:SIDE", "CLOSE:SIDE"  
-**Response to all**: "CHG:X:Y:OBJECT"   
+**Arguments**: "OPEN:SIDE", "CLOSE:SIDE|"  
+**Response to all**: "CHG:X:Y:OBJECT|"   
 
 Open/close something according to position of the player.  
 
 ### SAY
 **Usage**: "SAY:Hello, guys!"  
 **Arguments**:  "SAY:MESSAGE"  
-**Response to all**: "SAY:PLAYERNAME:MESSAGE"  
+**Response to all**: "SAY:PLAYERNAME:MESSAGE|"  
 
-Simple query, which will send everyone your message. Server accepts only message argument (actual text), and sends back your name and message, which will appear in chat window.
+Simple query, which will send everyone your message. Server accepts only message argument (actual text), and sends back your name and message, which will appear in chat window.  
+
+### PICK
+**Usage**: "PICK:1"
+**Arguments**: "PICK:SIDE"
+**Response to player**: "PITEM:ID|"  
+**Response to all**: "ICLEAR:X:Y:ID|"  
+
+This query will try to get item from selected position and put it to player's inventory. If in selected direction nothing placed - no server answer will be provided.
+
+### DROP
+**Usage**: "DROP:1:1"
+**Arguments**: "DROP:ID:SIDE"
+**Response to player**: "DITEM:ID|"  
+**Response to all**: "IPLACE:X:Y:ID|"  
+
+Here we are trying to drop item from our inventory to selected side. If no such item in our inventory - server will have nothing to response.
